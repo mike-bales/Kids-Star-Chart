@@ -9,6 +9,7 @@ import starsRoutes from './routes/stars';
 import payoutsRoutes from './routes/payouts';
 import settingsRoutes from './routes/settings';
 import homeworkRoutes from './routes/homework';
+import moneyRoutes from './routes/money';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -24,6 +25,7 @@ app.use('/api/children', starsRoutes);
 app.use('/api/children', payoutsRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/children', homeworkRoutes);
+app.use('/api/children', moneyRoutes);
 
 // In production, serve the built client
 if (process.env.NODE_ENV === 'production') {

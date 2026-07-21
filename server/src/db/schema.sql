@@ -39,6 +39,21 @@ CREATE TABLE IF NOT EXISTS payouts (
   created_at  TEXT DEFAULT (datetime('now'))
 );
 
+-- Money ledger. Positive amount = money in, negative = money out.
+-- stars_spent is nonzero only for kind='cashout', where stars are converted to cash.
+CREATE TABLE IF NOT EXISTS money_transactions (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  child_id    INTEGER NOT NULL REFERENCES children(id),
+  amount      REAL NOT NULL,
+  kind        TEXT NOT NULL,
+  stars_spent INTEGER NOT NULL DEFAULT 0,
+  note        TEXT,
+  created_at  TEXT DEFAULT (datetime('now')),
+  undone_at   TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_money_child ON money_transactions(child_id, created_at);
+
 CREATE TABLE IF NOT EXISTS homework_logs (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   child_id    INTEGER NOT NULL REFERENCES children(id),

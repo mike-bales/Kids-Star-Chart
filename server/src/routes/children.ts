@@ -24,7 +24,14 @@ router.get('/', (_req, res) => {
       ), 0) as total_stars,
       COALESCE((
         SELECT SUM(p.stars_spent) FROM payouts p WHERE p.child_id = c.id
-      ), 0) as total_paid_stars
+      ), 0) + COALESCE((
+        SELECT SUM(m.stars_spent) FROM money_transactions m
+        WHERE m.child_id = c.id AND m.kind = 'cashout' AND m.undone_at IS NULL
+      ), 0) as total_paid_stars,
+      COALESCE((
+        SELECT SUM(m.amount) FROM money_transactions m
+        WHERE m.child_id = c.id AND m.undone_at IS NULL
+      ), 0) as money_balance
     FROM children c
     WHERE c.deleted_at IS NULL
     ORDER BY c.created_at ASC

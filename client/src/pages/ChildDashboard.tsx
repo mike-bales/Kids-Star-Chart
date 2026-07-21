@@ -25,6 +25,8 @@ interface Task {
 
 interface StarSummary {
   total_stars: number;
+  lifetime_stars: number;
+  money_balance: number;
   outstanding_stars: number;
   stars_toward_next: number;
   threshold_stars: number;
@@ -159,6 +161,20 @@ export function ChildDashboard() {
         threshold={summary.threshold_stars}
         color={child.color}
       />
+
+      {/* Lifetime total and money bank — these are the numbers the kids ask about */}
+      <div className="grid grid-cols-2 gap-3 mb-4">
+        <div className="bg-indigo-900/50 rounded-xl p-3 text-center">
+          <div className="text-indigo-400 text-xs uppercase tracking-wide">Stars Earned Ever</div>
+          <div className="text-2xl font-bold text-yellow-400">{summary.lifetime_stars}</div>
+        </div>
+        <div className="bg-indigo-900/50 rounded-xl p-3 text-center">
+          <div className="text-indigo-400 text-xs uppercase tracking-wide">My Money</div>
+          <div className="text-2xl font-bold text-green-400">
+            ${summary.money_balance.toFixed(2)}
+          </div>
+        </div>
+      </div>
 
       {/* Remove stars */}
       <div className="flex justify-end mb-2 -mt-4">

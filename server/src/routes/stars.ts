@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import db from '../db/database';
 import { requirePin } from '../middleware/requirePin';
+import { getBalances } from './money';
 import { z } from 'zod';
 
 const router = Router();
@@ -54,6 +55,10 @@ router.get('/:childId/stars/summary', (req, res) => {
   const rewardsEarned = Math.floor(totalStars.total / thresholdStars);
   const rewardsPaid = Math.floor(totalPaidStars.total / thresholdStars);
 
+  // Money ledger totals, so the dashboard can show lifetime stars (which never
+  // decrease) alongside the spendable balance and the cash bank.
+  const balances = getBalances(req.params.childId);
+
   res.json({
     total_stars: totalStars.total,
     outstanding_stars: outstanding,
@@ -64,6 +69,11 @@ router.get('/:childId/stars/summary', (req, res) => {
     rewards_paid: rewardsPaid,
     total_earned_amount: rewardsEarned * parseFloat(amount.value),
     total_paid_amount: rewardsPaid * parseFloat(amount.value),
+    lifetime_stars: balances.lifetime_stars,
+    available_stars: balances.available_stars,
+    ready_to_cash_out: balances.ready_to_cash_out,
+    cash_out_value: balances.cash_out_value,
+    money_balance: balances.money_balance,
   });
 });
 

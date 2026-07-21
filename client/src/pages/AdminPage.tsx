@@ -24,7 +24,7 @@ export function AdminPage() {
   const menuItems = [
     { label: 'Manage Children', icon: Users, path: '/admin/children', desc: 'Add or remove children' },
     { label: 'Manage Tasks', icon: ListTodo, path: '/admin/tasks', desc: 'Add, edit, or remove tasks' },
-    { label: 'Payouts', icon: DollarSign, path: '/admin/payouts', desc: 'Track earnings and payments' },
+    { label: 'Money', icon: DollarSign, path: '/admin/payouts', desc: 'Cash out stars, add and track spending' },
     { label: 'Settings', icon: Settings, path: '/admin/settings', desc: 'Reward threshold and PIN' },
   ];
 

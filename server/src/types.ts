@@ -35,6 +35,19 @@ export interface Payout {
   created_at: string;
 }
 
+export type MoneyKind = 'cashout' | 'deposit' | 'spend';
+
+export interface MoneyTransaction {
+  id: number;
+  child_id: number;
+  amount: number;
+  kind: MoneyKind;
+  stars_spent: number;
+  note: string | null;
+  created_at: string;
+  undone_at: string | null;
+}
+
 export interface Setting {
   key: string;
   value: string;
